@@ -78,9 +78,5 @@ return {
 			vim.api.nvim_put({ "```" .. ft, "", "```" }, "c", true, true)
 			vim.cmd("normal! kO")
 		end, { desc = "obsidian: Insert code block" })
-
-		vim.defer_fn(function()
-			vim.cmd("ObsidianWorkspace Second_Brain")
-		end, 1000)
 	end,
 }

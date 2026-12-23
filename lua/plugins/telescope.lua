@@ -1,7 +1,7 @@
 return {
 	"nvim-telescope/telescope.nvim",
 	cmd = "Telescope",
-	branch = "0.1.x",
+	branch = "master",
 	keys = {
 		{ "<leader>sh", "<cmd>Telescope help_tags<cr>", desc = "[S]earch [H]elp" },
 		{ "<leader>sk", "<cmd>Telescope keymaps<cr>", desc = "[S]earch [K]eymaps" },
@@ -37,7 +37,19 @@ return {
 		"nvim-lua/plenary.nvim",
 		{
 			"nvim-telescope/telescope-fzf-native.nvim",
-			build = "make",
+			build = function(plugin)
+				local build_dir = plugin.dir .. "/build"
+				if vim.uv.fs_stat(build_dir) then
+					vim.fn.delete(build_dir, "rf")
+				end
+				local cmd = (vim.fn.has("win32") == 1 and vim.fn.executable("gcc") == 0 and vim.fn.executable("zig") == 1)
+						and { "make", "-C", plugin.dir, "CC=zig cc" }
+					or { "make", "-C", plugin.dir }
+				local out = vim.fn.system(cmd)
+				if vim.v.shell_error ~= 0 then
+					error("telescope-fzf-native build failed:\n" .. out)
+				end
+			end,
 			cond = function()
 				return vim.fn.executable("make") == 1
 			end,

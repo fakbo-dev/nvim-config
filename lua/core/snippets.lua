@@ -16,10 +16,26 @@ vim.diagnostic.config {
   jump = {
     float = true,
   },
-  on_ready = function()
-    vim.cmd 'highlight DiagnosticVirtualText guibg=NONE'
-  end,
 }
+
+local function clear_diagnostic_vt_bg()
+  for _, name in ipairs {
+    'DiagnosticVirtualTextError',
+    'DiagnosticVirtualTextWarn',
+    'DiagnosticVirtualTextInfo',
+    'DiagnosticVirtualTextHint',
+    'DiagnosticVirtualTextOk',
+  } do
+    local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+    hl.bg = nil
+    vim.api.nvim_set_hl(0, name, hl)
+  end
+end
+clear_diagnostic_vt_bg()
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('DiagnosticVirtualTextBg', { clear = true }),
+  callback = clear_diagnostic_vt_bg,
+})
 
 local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {

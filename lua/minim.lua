@@ -71,7 +71,7 @@ local config = {
 		section_separators = "",
 		always_divide_middle = true,
 		theme = {
-			normal = { c = { fg = theme.ui.fg, bg = "Normal", gui = "bold" } },
+			normal = { c = { fg = theme.ui.fg, bg = "NONE", gui = "bold" } },
 			inactive = { c = { fg = theme.ui.fg_dim, bg = theme.ui.bg_m3 } },
 		},
 	},
@@ -126,7 +126,9 @@ status_c({
 		end
 	end,
 	cond = condition.is_buf_empty,
-	color = { fg = static.ftype_icon_color },
+	color = function()
+		return { fg = static.ftype_icon_color }
+	end,
 	padding = { left = 1, right = 0 },
 })
 
@@ -173,7 +175,7 @@ status_x({
 
 status_x({
 	"diagnostics",
-	sources = { "nvim_lsp", "nvim_diagnostic" },
+	sources = { "nvim_diagnostic" },
 	symbols = {
 		error = custom_icons.error,
 		warn = custom_icons.warn,

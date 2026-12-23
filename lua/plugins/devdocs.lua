@@ -1,6 +1,5 @@
 return {
 	"maskudo/devdocs.nvim",
-	lazy = false,
 	dependencies = {
 		"folke/snacks.nvim",
 	},
@@ -79,32 +78,5 @@ return {
 			-- "typescript",
 			-- "node",
 		},
-
-		-- Floating documentation window
-		float_win = {
-			relative = "editor",
-			height = math.floor(vim.o.lines * 0.8),
-			width = math.floor(vim.o.columns * 0.8),
-			border = "rounded",
-			style = "minimal",
-		},
-
-		wrap = true,
-
-		-- Render Markdown with Glow
-		previewer_cmd = "glow",
-		cmd_args = { "-s", "dark", "-w", "100" },
-
-		-- Optional: also use Glow in the picker preview
-		picker_cmd = true,
-		picker_cmd_args = { "-s", "dark", "-w", "80" },
-
-		after_open = function(bufnr)
-			vim.keymap.set("n", "q", "<cmd>close<cr>", {
-				buffer = bufnr,
-				silent = true,
-				desc = "Close DevDocs",
-			})
-		end,
 	},
 }

@@ -6,19 +6,28 @@ vim.o.softtabstop = 4
 vim.o.shiftwidth = 4
 vim.o.winborder = "rounded"
 
-vim.wo.number = true
+vim.o.number = true
 vim.o.relativenumber = true
-vim.wo.signcolumn = "yes:1"
+vim.o.signcolumn = "yes:1"
 vim.o.cursorline = false
 vim.o.scrolloff = 10
 vim.o.sidescrolloff = 8
 vim.opt.colorcolumn = "80"
 vim.o.splitright = true
 
-vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
-vim.api.nvim_set_hl(0, "Pmenu", { bg = "none" })
+local function apply_transparent_hl()
+	for _, name in ipairs({ "Normal", "NormalFloat", "FloatBorder", "Pmenu" }) do
+		local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+		hl.bg = nil
+		hl.ctermbg = nil
+		vim.api.nvim_set_hl(0, name, hl)
+	end
+end
+apply_transparent_hl()
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("UserTransparentHighlights", { clear = true }),
+	callback = apply_transparent_hl,
+})
 vim.opt.termguicolors = true
 
 vim.opt.updatetime = 250

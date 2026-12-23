@@ -49,7 +49,6 @@ require("lazy").setup({
 }, {
 	change_detection = { notify = false },
 	performance = {
-
 		rtp = {
 			disabled_plugins = {
 				"gzip",
@@ -61,7 +60,6 @@ require("lazy").setup({
 			},
 		},
 	},
-}, {
 	ui = {
 		icons = vim.g.have_nerd_font and {} or {
 			cmd = "⌘",

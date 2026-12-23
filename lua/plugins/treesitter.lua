@@ -2,6 +2,7 @@ return {
 	"nvim-treesitter/nvim-treesitter",
 	branch = "main",
 	main = "nvim-treesitter",
+	build = ":TSUpdate",
 	init = function()
 		vim.api.nvim_create_autocmd("FileType", {
 			callback = function()
@@ -42,7 +43,7 @@ return {
 			"kotlin",
 			"cpp",
 		}
-		local alreadyInstalled = require("nvim-treesitter.config").get_installed()
+		local alreadyInstalled = require("nvim-treesitter.config").get_installed("parsers")
 		local parsersToInstall = vim.iter(ensureInstalled)
 			:filter(function(parser)
 				return not vim.tbl_contains(alreadyInstalled, parser)
